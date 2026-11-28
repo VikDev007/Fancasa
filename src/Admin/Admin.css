@@ -1,0 +1,254 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Faster+One&display=swap');
+
+/* ------------------------- Main Containers ------------------------- */
+.admin-main {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Faster One', cursive;
+  color: #f1f5f9;
+}
+
+.admin-container {
+  max-width: 600px;
+  width: 90%;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(120, 115, 245, 0.3),
+              0 0 40px rgba(74, 222, 128, 0.2);
+  font-family: 'Faster One', cursive;
+  color: #f1f5f9;
+  z-index: 2;
+  position: relative;
+}
+
+/* ------------------------- Background Layers ------------------------- */
+.admin-main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../../uploads/people-soccer-stadium_23-2151548540.jpg") no-repeat center center/cover;
+  animation: zoomImage 25s ease-in-out infinite alternate;
+  filter: brightness(0.8);
+  z-index: 0;
+}
+
+.admin-main::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.6);
+  z-index: 1;
+}
+
+/* ------------------------- Keyframes ------------------------- */
+@keyframes zoomImage {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+/* ------------------------- Headings ------------------------- */
+.admin-container h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #ff6ec4, #7873f5, #4ade80);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255, 110, 196, 0.7),
+               0 0 20px rgba(120, 115, 245, 0.5),
+               0 0 30px rgba(74, 222, 128, 0.5);
+}
+
+/* ------------------------- Labels ------------------------- */
+.admin-container label {
+  display: block;
+  margin: 10px 0 5px;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+/* ------------------------- Inputs & Textareas ------------------------- */
+.admin-container input[type="text"],
+.admin-container input[type="number"],
+.admin-container input[type="file"],
+.admin-container textarea,
+.admin-container input[type="date"],
+.admin-container input[type="datetime-local"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 2px solid #4ade80;
+  background-color: #1e293b;
+  color: #f1f5f9;
+  font-family: 'Faster One', cursive;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.admin-container input:focus,
+.admin-container textarea:focus {
+  border-color: #ff6ec4;
+  box-shadow: 0 0 10px rgba(255, 110, 196, 0.7);
+}
+
+/* ------------------------- Buttons ------------------------- */
+.admin-container button {
+  font-family: 'Faster One', cursive;
+  background: linear-gradient(45deg, #ff6ec4, #7873f5, #4ade80);
+  border: none;
+  padding: 12px 25px;
+  font-size: 1.2rem;
+  color: #fff;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 110, 196, 0.7),
+              0 0 20px rgba(120, 115, 245, 0.5),
+              0 0 30px rgba(74, 222, 128, 0.5);
+  transition: all 0.3s ease;
+}
+
+.admin-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(255, 110, 196, 1),
+              0 0 30px rgba(120, 115, 245, 0.8),
+              0 0 40px rgba(74, 222, 128, 0.8);
+}
+
+/* ------------------------- Form Structure ------------------------- */
+.admin-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.team-inputs {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.team-inputs > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.team-inputs h4 {
+  margin-bottom: 0.3rem;
+  color: #4ade80;
+  font-size: 1.2rem;
+  text-shadow: 0 0 5px rgba(74, 222, 128, 0.5);
+}
+
+/* ------------------------- Fixture Cards ------------------------- */
+.fixture-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.fixture-card {
+  background: rgba(255, 255, 255, 0.05);
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(100, 100, 255, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.fixture-card:hover {
+  transform: scale(1.02);
+}
+
+.fixture-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.team-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.team-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.fixture-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 10px;
+}
+
+.delete-btn {
+  background-color: crimson;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.update-btn {
+  background-color: #3b82f6;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ------------------------- Success / Error Messages ------------------------- */
+.message {
+  margin-top: 10px;
+  color: #a3e635;
+  text-align: center;
+}
+
+/* ------------------------- Responsive ------------------------- */
+@media (max-width: 768px) {
+  .admin-main::before {
+    animation: zoomImage 35s ease-in-out infinite alternate;
+  }
+
+  .admin-main > *,
+  .admin-container {
+    text-align: center;
+    padding: 1rem;
+    width: 95%;
+  }
+
+  .team-inputs {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .fixture-item {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

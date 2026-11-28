@@ -1,0 +1,140 @@
+/* Gradient Glow Background with subtle wave effect */
+.event-payment-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  background-size: 400% 400%;
+  animation: gradientWave 15s ease infinite;
+  font-family: 'Trebuchet MS', sans-serif;
+  color: #fff;
+}
+
+@keyframes gradientWave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Zoom-in card effect */
+.event-payment-container h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  text-shadow: 0 0 8px #fff;
+}
+
+.payment-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+.payment-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  margin-top: 0.3rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+select option {
+  color: #000;
+}
+
+.proceed-btn, .payment-button {
+  margin-top: 1.5rem;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #ff512f;
+  background: linear-gradient(to right, #dd2476, #ff512f);
+  color: #fff;
+  font-weight: bold;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.proceed-btn:hover, .payment-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.payment-message {
+  margin-top: 1rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Stripe CardElement styling */
+.stripe-card-element {
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+}
+
+/* Media Queries */
+
+/* Tablets */
+@media screen and (max-width: 1024px) {
+  .event-payment-container {
+    padding: 1.5rem;
+  }
+
+  .payment-card {
+    padding: 1.5rem;
+  }
+
+  .proceed-btn, .payment-button {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+  .event-payment-container {
+    padding: 1rem;
+  }
+
+  .event-payment-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .payment-card {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  select {
+    font-size: 0.9rem;
+  }
+
+  .proceed-btn, .payment-button {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}

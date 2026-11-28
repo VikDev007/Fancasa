@@ -3,6 +3,7 @@ import "./LoginComponent.css"; // reuse same styles
 
 const SignupComponent = () => {
   const [username, setUsername] = useState("");
+  const [email, setEmail] = useState(""); // 👈 new field
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -10,8 +11,8 @@ const SignupComponent = () => {
   const handleSignup = async (e) => {
     e.preventDefault();
 
-    if (!username || !password) {
-      setError("Username and Password are required");
+    if (!username || !email || !password) {
+      setError("Username, Email, and Password are required");
       return;
     }
 
@@ -19,17 +20,19 @@ const SignupComponent = () => {
       const response = await fetch("http://localhost:8080/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ username, email, password }),
       });
 
       if (!response.ok) {
-        setError("Registration failed. Try another username.");
+        const errorData = await response.json();
+        setError(errorData.error || "Registration failed. Try another username/email.");
         return;
       }
 
       setSuccess("Account created successfully ✅ Please login.");
       setError("");
       setUsername("");
+      setEmail("");
       setPassword("");
     } catch (err) {
       console.error("Signup error:", err);
@@ -53,6 +56,18 @@ const SignupComponent = () => {
             placeholder="Choose a username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
+          />
+
+          <label className="login-label" htmlFor="email">
+            Email
+          </label>
+          <input
+            type="email"
+            id="email"
+            className="login-input"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
 
           <label className="login-label" htmlFor="password">

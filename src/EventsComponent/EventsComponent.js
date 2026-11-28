@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import EventMap from "./EventMap";
 import EventModel from "../Homepage/FootballMatchModel/EventModel";
+import { AuthContext } from "../AuthContext/AuthProvider";
 import "./EventsComponent.css";
 
 const formatDateTime = (datetimeStr) => {
@@ -13,44 +15,82 @@ const formatDateTime = (datetimeStr) => {
   return date.toLocaleString("en-IN", options);
 };
 
-export default function EventComponent() {
+export default function EventsComponent() {
   const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+  const { loggedIn } = useContext(AuthContext);
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/events") // fetch ALL events
-      .then((res) => res.json())
-      .then((data) => setEvents(data.map(e => EventModel.fromJson(e))));
+    const fetchEvents = async () => {
+      try {
+        const res = await fetch("http://localhost:8080/api/events");
+        if (!res.ok) {
+          const text = await res.text();
+          console.error("Failed to fetch events:", text);
+          setError("Failed to load events.");
+          setEvents([]);
+          setLoading(false);
+          return;
+        }
+        const text = await res.text();
+        const data = text ? JSON.parse(text) : [];
+        setEvents(data.map(e => EventModel.fromJson(e)));
+        setLoading(false);
+      } catch (err) {
+        console.error("Error fetching events:", err);
+        setError("Something went wrong while fetching events.");
+        setEvents([]);
+        setLoading(false);
+      }
+    };
+
+    fetchEvents();
   }, []);
 
-  if (events.length === 0) return <p>Loading...</p>;
+  const handleBookClick = (eventId) => {
+    if (!loggedIn) {
+   
+      navigate("/login");
+      return;
+    }
+    navigate(`/event-payment/${eventId}`);
+  };
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p className="error-message">{error}</p>;
+  if (events.length === 0) return <p>No events available.</p>;
 
   return (
     <div className="events-container">
       <h1 className="hero-title">⚽ Events</h1>
-      {events.map((event, index) => (
-       <div key={index} className="event-card">
+      {events.map((event) => (
+        <div key={event.id} className="event-card">
 
-  {/* Event image */}
-  {event.imageUrl && (
-    <div className="event-image">
-      <img src={event.imageUrl} alt={event.name} />
-    </div>
-  )}
+          {event.imageUrl && (
+            <div className="event-image">
+              <img src={event.imageUrl} alt={event.name} />
+            </div>
+          )}
 
-  {/* Event details */}
-  <div className="Event-Info">
-    <h3>{event.name}</h3>
-    <p>{event.description}</p>
-    <p><strong>Event Time</strong></p>
-    <p>Start: {formatDateTime(event.startTime)}</p>
-    <p>End: {formatDateTime(event.endTime)}</p>
-  </div>
+          <div className="Event-Info">
+            <h3>{event.name}</h3>
+            <p>{event.description}</p>
+            <p><strong>Event Time</strong></p>
+            <p>Start: {formatDateTime(event.startTime)}</p>
+            <p>End: {formatDateTime(event.endTime)}</p>
+          </div>
 
-  {/* Map first, then button */}
-  <EventMap event={event} />
-  <button className="button">Book</button>
-</div>
+          <EventMap event={event} />
 
+          <button 
+            className="button" 
+            onClick={() => handleBookClick(event.id)}
+          >
+            Book
+          </button>
+        </div>
       ))}
     </div>
   );

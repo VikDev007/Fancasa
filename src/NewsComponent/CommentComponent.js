@@ -7,63 +7,60 @@ const CommentComponent = ({ newsId }) => {
   const [text, setText] = useState("");
   const { user, token } = useContext(AuthContext); // assume you store token in context
 
-  // Fetch comments when component loads
-useEffect(() => {
-  if (!newsId) return; // don’t fetch without id
-  const fetchComments = async () => {
-    try {
-      const res = await fetch(`http://localhost:8080/api/comments/${newsId}`, {
-        headers: {
-          "Authorization": `Bearer ${token}`
-        }
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setComments(data);
-      }
-    } catch (err) {
-      console.error("Error fetching comments:", err);
-    }
-  };
+  // Fetch comments only if user is logged in
+  useEffect(() => {
+    if (!newsId || !user) return; // ✅ don’t fetch without id or if not logged in
 
-  fetchComments();
-}, [newsId, token]);
+    const fetchComments = async () => {
+      try {
+        const res = await fetch(`http://localhost:8080/api/comments/${newsId}`, {
+          headers: {
+            "Authorization": `Bearer ${token}`
+          }
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          setComments(data);
+        }
+        // Optional: silently ignore errors for non-logged-in users
+      } catch (err) {
+        // Only log if needed for debugging; else ignore
+      }
+    };
+
+    fetchComments();
+  }, [newsId, token, user]);
 
   // Submit new comment
-// Submit new comment
-const handleSubmit = async (e) => {
-  e.preventDefault();
-  if (!text.trim()) return;
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
 
-  const token = localStorage.getItem("userToken"); // ✅ correct key
-  if (!token) {
-    alert("You must be logged in to comment.");
-    return;
-  }
-
-  try {
-    const res = await fetch(`http://localhost:8080/api/comments/${newsId}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}` // ✅ include Bearer
-      },
-      body: JSON.stringify({ text })
-    });
-
-    if (res.ok) {
-      const newComment = await res.json();
-      setComments((prev) => [newComment, ...prev]);
-      setText("");
-    } else {
-      const errorText = await res.text();
-      console.error("Failed to post comment:", errorText);
+    if (!token) {
+      alert("You must be logged in to comment.");
+      return;
     }
-  } catch (err) {
-    console.error("Error posting comment:", err);
-  }
-};
 
+    try {
+      const res = await fetch(`http://localhost:8080/api/comments/${newsId}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ text })
+      });
+
+      if (res.ok) {
+        const newComment = await res.json();
+        setComments((prev) => [newComment, ...prev]);
+        setText("");
+      }
+    } catch (err) {
+      // optional: ignore or show UI error instead of console.error
+    }
+  };
 
   return (
     <div className="comment-container">
@@ -74,8 +71,8 @@ const handleSubmit = async (e) => {
         {comments.length > 0 ? (
           comments.map((c) => (
             <li key={c.id}>
-  <strong>{c.username}:</strong> {c.text}
-</li>
+              <strong>{c.username}:</strong> {c.text}
+            </li>
           ))
         ) : (
           <p>No comments yet. Be the first to comment!</p>

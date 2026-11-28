@@ -1,0 +1,43 @@
+.podcasts-container {
+  padding: 2rem;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f1f5f9;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+.podcasts-container h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.podcast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.podcast-card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease-in-out;
+}
+
+.podcast-card:hover {
+  transform: scale(1.03);
+}
+
+.podcast-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #38bdf8;
+}
+
+.podcast-card p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}

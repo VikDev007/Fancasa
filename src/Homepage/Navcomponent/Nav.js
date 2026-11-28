@@ -1,16 +1,19 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import "./Nav.css";
 import "@fontsource/faster-one"; 
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../AuthContext/AuthProvider";
+import { FaBars, FaTimes } from "react-icons/fa"; 
 
 const Nav = () => {
-  const { loggedIn, logout } = useContext(AuthContext); // use context
+  const { loggedIn, logout } = useContext(AuthContext);
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLogout = () => {
-    logout();           // clear token and update context
-    navigate("/");      // redirect to home
+    logout();
+    navigate("/");
+    setMenuOpen(false); // close menu on logout
   };
 
   return (
@@ -19,6 +22,7 @@ const Nav = () => {
         <Link className="Homelink" to="/">Fancasa</Link>
       </h1>
 
+      {/* 🔍 Search bar hidden on mobile */}
       <div className="nav-search">
         <input 
           type="text" 
@@ -27,11 +31,19 @@ const Nav = () => {
         />
       </div>
 
-      <ul className="nav-links">
-        <li><Link to="/news">News</Link></li>
-        <li><Link to="/fanzone">Fanzone</Link></li>
-        <li><Link to="/event">Events</Link></li>
+      {/* Hamburger icon for mobile */}
+      <div className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
+        {menuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
+      </div>
 
+      {/* Links */}
+      <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
+        <li><Link to="/news" onClick={() => setMenuOpen(false)}>News</Link></li>
+                <li><Link to="/matches/:id" onClick={() => setMenuOpen(false)}>Fixture</Link></li>
+                <li><Link to="/stats" onClick={() => setMenuOpen(false)}>Stats</Link></li>
+        <li><Link to="/fanzone" onClick={() => setMenuOpen(false)}>Fanzone</Link></li>
+        <li><Link to="/events" onClick={() => setMenuOpen(false)}>Events</Link></li>
+       <li><Link to="/podcasts" onClick={() => setMenuOpen(false)}>Podcast</Link></li>
         {loggedIn ? (
           <li>
             <button className="logout-button" onClick={handleLogout}>
@@ -39,7 +51,7 @@ const Nav = () => {
             </button>
           </li>
         ) : (
-          <li><Link to="/login">Login</Link></li>
+          <li><Link to="/login" onClick={() => setMenuOpen(false)}>Login</Link></li>
         )}
       </ul>
     </nav>

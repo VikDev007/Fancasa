@@ -1,0 +1,213 @@
+/* ===========================
+   Main Container
+=========================== */
+.player-stats-container {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  min-height: 100vh;
+  padding: 2rem;
+  color: #f1f5f9;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===========================
+   Title
+=========================== */
+.player-stats-title {
+  font-family: "Faster One";
+  font-size: 2.4rem;
+  font-weight: 200;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #38bdf8, #6366f1, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glow 3s infinite alternate;
+}
+
+/* Glow Animation */
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 10px #38bdf8, 0 0 20px #6366f1, 0 0 30px #ec4899;
+  }
+  100% {
+    text-shadow: 0 0 20px #ec4899, 0 0 30px #6366f1, 0 0 40px #38bdf8;
+  }
+}
+
+/* ===========================
+   Search Box
+=========================== */
+.player-search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.player-search-input {
+  flex: 1;
+  max-width: 400px;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: #0f172a;
+  color: #f1f5f9;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  transition: all 0.3s ease-in-out;
+}
+
+.player-search-input:focus {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.8);
+}
+
+.player-search-button {
+  padding: 0.8rem 1.2rem;
+  background: linear-gradient(90deg, #ff7eb3, #ff758c);
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.player-search-button:hover {
+  box-shadow: 0 0 12px rgba(255, 118, 136, 0.9);
+  transform: scale(1.05);
+}
+
+/* ===========================
+   Dropdown
+=========================== */
+.player-dropdown {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
+  max-width: 400px;
+  margin: 0 auto;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.player-dropdown div {
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.player-dropdown div:hover {
+  background: rgba(236, 72, 153, 0.3);
+}
+
+.no-results {
+  text-align: center;
+  margin-top: 0.8rem;
+  font-weight: 500;
+  color: #f87171;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ===========================
+   Player Card
+=========================== */
+.player-card {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.player-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 35px rgba(236, 72, 153, 0.9);
+}
+
+/* ===========================
+   Player Image
+=========================== */
+.player-card img {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+  border: 4px solid rgba(99, 102, 241, 0.6);
+}
+
+/* ===========================
+   Player Details
+=========================== */
+.player-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 1rem;
+}
+
+.player-details h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+  background: linear-gradient(90deg, #38bdf8, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.player-details strong {
+  color: #38bdf8;
+}
+
+/* ===========================
+   Chart Section
+=========================== */
+.player-chart {
+  width: 100%;
+  margin-top: 2rem;
+  background: #0f172a;
+  padding: 1rem;
+  border-radius: 16px;
+  box-shadow: 0 0 18px rgba(236, 72, 153, 0.5);
+}
+
+.player-chart h3 {
+  text-align: center;
+  color: #ff7eb3;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 768px) {
+  .player-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .player-card img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .player-search-box {
+    flex-direction: column;
+  }
+
+  .player-search-button {
+    width: 100%;
+  }
+}

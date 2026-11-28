@@ -1,53 +1,85 @@
+/* Container for all news items */
 .News-container {
-  display: flex;
-  flex-direction: column;
+  width: 100%;          /* Fill the full width */
+  min-height: 100vh;    /* Optional: fill full height of viewport */
+  padding: 2rem;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: #11241e;
+  overflow: visible;
+  box-sizing: border-box; /* Ensure padding doesn’t cause overflow */
   align-items: center;
-  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-  min-height: 100vh;
-  padding: 2rem 0;
-  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+.share-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.share-btn:hover {
+  background: #1d4ed8;
 }
 
-.news-item {
-  position: relative;
-  background: linear-gradient(to right, rgba(32,32,34,0.8), rgba(33,33,35,0.2));
-  border-radius: 16px;
-  max-width: 900px;
-  width: 90%;
-  overflow: hidden;
-
-  /* soft glowing aura */
-  box-shadow: 0 0 20px rgba(122, 90, 245, 0.6),
-              0 0 40px rgba(79, 70, 229, 0.4),
-              0 0 60px rgba(0, 198, 255, 0.3);
-  transition: transform 0.2s ease-in-out;
-
-  display: flex;
-  flex-direction: column;
-}
-
-.news-image {
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 300px;           /* fixed height for uniformity */
-  object-fit: cover;       /* fill container without distortion */
-  border-radius: 16px 16px 0 0; /* round top corners only to match card */
-  margin-bottom: 0;        /* no extra space */
-}
-
-.news-content {
-  padding: 16px;           /* spacing for title, description, date */
+  height: 100%;
+  background: rgba(0,0,0,0.7);
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+.share-options {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 15px 0;
+}
+.close-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.close-btn:hover {
+  background: #dc2626;
 }
 
+
+/* Single news item styling */
+.news-item {
+  margin: 0 auto 3rem auto; /* Center horizontally, keep bottom spacing */
+  padding: 2rem;
+  border-radius: 16px;
+  position: relative;
+  background: linear-gradient(to right, rgba(32,32,34,0.85), rgba(33,33,35,0.85));
+  box-shadow: 
+    0 0 20px rgba(122, 90, 245, 0.6),
+    0 0 40px rgba(79, 70, 229, 0.4),
+    0 0 60px rgba(0, 198, 255, 0.3);
+  overflow: visible !important;
+  height: auto !important;
+  width: 70%;
+}
+
+
+/* Gradient glowing border effect */
 .news-item::before {
   content: "";
   position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
   border-radius: 18px;
   background: linear-gradient(90deg, #7a5af5, #4f46e5, #00c6ff, #7a5af5);
   background-size: 300% 300%;
@@ -55,12 +87,98 @@
   z-index: -1;
 }
 
-.news-item::after {
+@keyframes glowing {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Title of news */
+.news-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Image inside news */
+.news-item img {
+  width: 100%;
+  max-height: 500px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+}
+
+/* News description */
+.news-description {
+  font-size: 1.2rem!important;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  
+  /* ensure full text shows */
+  white-space: normal !important;
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* Date styling */
+.publishedDate {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+
+/* Pagination container */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Pagination buttons */
+.pagination button {
+  margin: 0 5px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #7a5af5;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.pagination button:hover {
+  background-color: #4f46e5;
+}
+
+.pagination button.active {
+  background-color: #00c6ff;
+  color: #000;
+}
+
+
+.news-item {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  border-radius: 16px;
+  position: relative;
+  background: linear-gradient(to right, rgba(32,32,34,0.85), rgba(33,33,35,0.85));
+  box-shadow: 
+    0 0 20px rgba(122, 90, 245, 0.6),
+    0 0 40px rgba(79, 70, 229, 0.4),
+    0 0 60px rgba(0, 198, 255, 0.3);
+  overflow: visible; /* allow full text */
+}
+
+.news-item::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  background: linear-gradient(to right, rgba(32,32,34,0.9), rgba(33,33,35,0.85));
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #7a5af5, #4f46e5, #00c6ff, #7a5af5);
+  background-size: 300% 300%;
+  animation: glowing 6s linear infinite;
   z-index: -1;
 }
 
@@ -71,29 +189,61 @@
 }
 
 .news-title {
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: 700;
-  margin-bottom: 10px;
-  color: #fefbfb;
+  margin-bottom: 1rem;
   text-align: center;
 }
 
-.news-image {
-  width: 100%;           /* Make image take full container width */
-  height: auto;          /* Maintain aspect ratio */
-  object-fit: cover;     /* Crop if needed to fill space */
-  border-radius: 8px;
-  margin-bottom: 10px;
+.news-item img {
+  width: 100%;
+  max-height: 500px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
 }
 
+/* UPDATED: Full description styling */
 .news-description {
-  font-size: 1rem;
-  color: #fcf6f6;
-  line-height: 1.6;
-  margin-bottom: 8px;
+  font-size: 1.6rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+
+  /* Ensure full text shows */
+  white-space: pre-wrap; /* preserve line breaks */
+  word-wrap: break-word; /* wrap long words */
+  overflow: visible;
+  max-height: none;
 }
 
 .publishedDate {
   font-size: 0.9rem;
-  color: #fcfcfc;
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.pagination button {
+  margin: 0 5px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #7a5af5;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.pagination button:hover {
+  background-color: #4f46e5;
+}
+
+.pagination button.active {
+  background-color: #00c6ff;
+  color: #000;
 }

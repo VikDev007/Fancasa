@@ -20,6 +20,16 @@ cursor: pointer;
 transition: color 0.3s ease;
 text-decoration: none;
 }
+.social-icons a {
+  margin: 0 8px;
+  color: #fff; /* adjust based on background */
+  transition: transform 0.2s ease-in-out;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+  color: #ff6f61; /* hover color */
+}
 
 .elements:hover {
 color: #00bcd4;

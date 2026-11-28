@@ -10,10 +10,10 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
 
-  // ✅ Initialize login state
+  // ✅ Initialize login state from localStorage
   useEffect(() => {
-    const storedToken = localStorage.getItem("userToken");
-    const storedUser = localStorage.getItem("userData");
+    const storedToken = localStorage.getItem("token");
+    const storedUser = localStorage.getItem("user");
     const loginTime = localStorage.getItem("loginTime");
 
     if (storedToken && storedUser && loginTime) {
@@ -28,11 +28,11 @@ export const AuthProvider = ({ children }) => {
           setUser(parsedUser);
         } catch (err) {
           console.error("Failed to parse stored user:", err);
-          localStorage.removeItem("userData");
+          localStorage.removeItem("user");
           setUser(null);
         }
 
-        // auto logout after remaining time
+        // Auto logout after remaining time
         const timeout = setTimeout(() => logout(), AUTO_LOGOUT_DURATION - elapsed);
         return () => clearTimeout(timeout);
       } else {
@@ -42,22 +42,23 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   // ✅ Login function
-  const login = (jwtToken, userData) => {
-    localStorage.setItem("userToken", jwtToken);
-    localStorage.setItem("userData", JSON.stringify(userData));
+  const login = (userData, jwtToken) => {
+    localStorage.setItem("user", JSON.stringify(userData));
+    localStorage.setItem("token", jwtToken);
     localStorage.setItem("loginTime", Date.now().toString());
 
     setLoggedIn(true);
     setUser(userData);
     setToken(jwtToken);
 
+    // Auto logout
     setTimeout(() => logout(), AUTO_LOGOUT_DURATION);
   };
 
   // ✅ Logout function
   const logout = () => {
-    localStorage.removeItem("userToken");
-    localStorage.removeItem("userData");
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
     localStorage.removeItem("loginTime");
 
     setLoggedIn(false);

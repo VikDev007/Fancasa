@@ -1,3 +1,6 @@
+/* =============================
+   Hero Section
+============================= */
 .hero-section {
   padding: 40px;
   text-align: center;
@@ -8,7 +11,6 @@
   overflow: hidden;
 }
 
-/* Glowing aura behind hero section */
 .hero-section::before {
   content: "";
   position: absolute;
@@ -35,96 +37,153 @@
   margin-bottom: 30px;
   font-family: "Faster One", cursive;
   letter-spacing: 2px;
-  font-weight: 90;
+  font-weight: 900;
   text-shadow: 0 0 8px #7a5af5, 0 0 16px #4f46e5;
 }
 
+/* =============================
+   Matches Grid & Cards
+============================= */
+/* =============================
+   Matches Grid & Cards
+============================= */
+/* =============================
+   Matches Grid & Cards
+============================= */
 .matches-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  display: flex;
+  flex-direction: column; /* stack cards vertically */
+  align-items: center; /* center cards horizontally */
   gap: 25px;
-  justify-content: center;
-  align-items: stretch;
 }
 
 .match-card {
-  background: #ffffff15;
+  width: 90%; /* almost full width */
+  max-width: 900px; /* limit max width */
+  background: rgba(255, 255, 255, 0.09);
   border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 0 20px rgba(122, 90, 245, 0.4),
-              0 0 40px rgba(79, 70, 229, 0.3),
-              0 0 60px rgba(0, 198, 255, 0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.match-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 0 25px #7a5af5,
-              0 0 50px #4f46e5,
-              0 0 75px #00c6ff;
-}
-
-.match-img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 0 15px rgba(122, 90, 245, 0.3);
-}
-
-.match-info {
-  margin-top: 15px;
-}
-
-.match-info h3 {
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #ffcc00;
-  text-shadow: 0 0 5px #ffcc00;
-}
-
-.vs {
-  color: #ffffff;
-  font-weight: bold;
-}
-
-.match-date {
-  font-size: 0.9rem;
-  color: #ddd;
-  margin-top: 5px;
-}
-
-.match-score {
-  margin-top: 10px;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #00ff99;
-  text-shadow: 0 0 6px #00ff99;
+  padding: 20px 30px;
+  box-shadow:
+    0 0 20px rgba(122, 90, 245, 0.4),
+    0 0 40px rgba(79, 70, 229, 0.3),
+    0 0 60px rgba(0, 198, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .team-lineup {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 1.5rem; /* spacing between logos and scores */
   font-size: 1.25rem;
   font-weight: bold;
+  flex-wrap: nowrap; /* ensure everything stays in one line */
 }
 
 .team-logo {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-  box-shadow: 0 0 10px #7a5af5;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
   border-radius: 50%;
+  box-shadow: 0 0 10px #7a5af5;
+  background: #fff;
 }
 
 .team-name {
   margin: 0 0.5rem;
+  white-space: nowrap;
 }
 
 .team-score {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   color: #f3e9e9;
   text-shadow: 0 0 8px #7a5af5;
+}
+
+.vs {
+  color: #fff;
+  font-weight: bold;
+  margin: 0 0.5rem;
+}
+
+/* =============================
+   Responsive: Mobile (≤600px)
+============================= */
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 15px;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+  }
+
+  .matches-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .match-card {
+    padding: 12px;
+  }
+
+  .team-lineup {
+    gap: 0.3rem;
+  }
+
+  .team-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .team-name {
+    font-size: 0.8rem;
+  }
+
+  .team-score {
+    font-size: 1rem;
+  }
+
+  .vs {
+    display: none;
+  }
+
+  .match-date,
+  .match-stadium {
+    font-size: 0.75rem;
+  }
+}
+
+/* =============================
+   Responsive: Tablet / iPad (≤992px)
+============================= */
+@media (max-width: 992px) {
+  .hero-section {
+    padding: 30px;
+    min-height: 80vh;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+  }
+
+  .matches-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .team-logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .team-score {
+    font-size: 1.3rem;
+  }
 }

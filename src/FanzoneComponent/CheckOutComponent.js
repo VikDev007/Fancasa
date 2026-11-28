@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./CheckOutComponent.css";
+import { trackEvent } from "../Ananlytics/Analystics";  // 🔹 import tracker
 
 const CheckoutComponent = () => {
   const [cart, setCart] = useState([]);
@@ -12,6 +13,20 @@ const CheckoutComponent = () => {
     const storedCart = JSON.parse(localStorage.getItem("checkoutCart")) || [];
     setCart(storedCart);
     calculateTotal(storedCart);
+
+    // 🔹 Fire "view_cart" event when cart page loads
+    if (storedCart.length > 0) {
+      trackEvent("view_cart", {
+        currency: "USD",
+        value: storedCart.reduce((sum, i) => sum + i.price * i.quantity, 0),
+        items: storedCart.map((i) => ({
+          item_id: i.id,
+          item_name: i.name,
+          price: i.price,
+          quantity: i.quantity,
+        })),
+      });
+    }
   }, []);
 
   const calculateTotal = (cartItems) => {
@@ -24,21 +39,55 @@ const CheckoutComponent = () => {
       .map((item) =>
         item.id === productId ? { ...item, quantity } : item
       )
-      .filter((item) => item.quantity > 0); // remove items with quantity 0
+      .filter((item) => item.quantity > 0);
+
     setCart(updatedCart);
     localStorage.setItem("checkoutCart", JSON.stringify(updatedCart));
     calculateTotal(updatedCart);
+
+    // 🔹 Fire "update_cart" event
+    const updatedItem = updatedCart.find((i) => i.id === productId);
+    if (updatedItem) {
+      trackEvent("update_cart", {
+        currency: "USD",
+        items: [
+          {
+            item_id: updatedItem.id,
+            item_name: updatedItem.name,
+            price: updatedItem.price,
+            quantity: updatedItem.quantity,
+          },
+        ],
+      });
+    }
   };
 
-  // New function to delete item from cart
   const deleteItem = (productId) => {
     const updatedCart = cart.filter((item) => item.id !== productId);
     setCart(updatedCart);
     localStorage.setItem("checkoutCart", JSON.stringify(updatedCart));
     calculateTotal(updatedCart);
+
+    // 🔹 Fire "remove_from_cart" event
+    trackEvent("remove_from_cart", {
+      currency: "USD",
+      items: [{ item_id: productId }],
+    });
   };
 
   const handleCheckout = () => {
+    // 🔹 Fire "begin_checkout" event
+    trackEvent("begin_checkout", {
+      currency: "USD",
+      value: totalAmount,
+      items: cart.map((i) => ({
+        item_id: i.id,
+        item_name: i.name,
+        price: i.price,
+        quantity: i.quantity,
+      })),
+    });
+
     navigate("/payment", { state: { cart, totalAmount } });
   };
 

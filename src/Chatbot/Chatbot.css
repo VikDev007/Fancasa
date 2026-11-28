@@ -1,0 +1,110 @@
+/* Input area */
+.chatbot-input-area {
+  display: flex;
+  padding: 10px;
+  background: #151525;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 8px;
+  width: 100%;          /* full width of chatbot container */
+  box-sizing: border-box;
+}
+
+/* Input field */
+.chatbot-input {
+  flex: 1;              /* takes remaining space */
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: #1a1a2f;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.chatbot-input:focus {
+  border: 2px solid #2372cc;
+  box-shadow: 0 0 8px #2372cc, 0 0 12px #00ffff;
+}
+
+/* Send button */
+.chatbot-send {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2372cc, #00d4ff);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 8px rgba(35, 114, 204, 0.6);
+  flex-shrink: 0;       /* keep button width fixed */
+}
+
+.chatbot-send:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #2372cc, 0 0 25px #00ffff;
+}
+
+.chatbot-send:active {
+  transform: scale(0.95);
+}
+
+/* Floating Football Button */
+.chatbot-toggle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 30% 30%, #2372cc, #0a1a2f);
+  box-shadow: 0 0 20px rgba(35, 114, 204, 0.9), 0 0 35px rgba(0, 255, 255, 0.7);
+  font-size: 36px;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatbot-toggle:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 30px #2372cc, 0 0 45px #00ffff;
+}
+
+/* Chat messages container */
+.chatbot-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+/* Individual message bubble */
+.chat-message {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 15rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  font-size: 14px;
+  line-height: 1.4;
+  display: inline-block;
+}
+
+/* Bot message styling */
+.chat-message.bot {
+  background: rgba(35, 114, 204, 0.2);
+  text-align: left;
+  align-self: flex-start;
+}
+
+/* User message styling */
+.chat-message.user {
+  background: linear-gradient(135deg, #2372cc, #00d4ff);
+  color: white;
+  text-align: right;
+  align-self: flex-end;
+}
