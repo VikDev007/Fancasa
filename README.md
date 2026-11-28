@@ -1,70 +1,87 @@
-# Getting Started with Create React App
+# ⚽ Fancasa
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Fancasa is a full-stack football platform designed to bring football fans together through match fixtures, player statistics, events, podcasts, and an online store.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- ⚽ Football fixtures and match management
+- 📊 Player statistics, goals, assists and hat-tricks
+- 🏟️ Football events and event booking
+- 🎙️ Podcast integration
+- 🛒 E-commerce product management
+- 💳 Stripe payment integration
+- 🔐 JWT-based authentication and role-based access control
+- 🌐 Google authentication
+- 📰 Football news
+- 💬 Comments and fan interaction
+- 📦 Inventory management for administrators
+- 📧 Email notifications
+- 📱 Responsive frontend
 
-### `npm start`
+## 🛠️ Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Frontend
+- React.js
+- JavaScript
+- CSS
+- Recharts
+- Stripe
+- Google OAuth
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Backend
+- Java
+- Spring Boot
+- Spring Security
+- JWT Authentication
+- REST APIs
+- Hibernate / JPA
 
-### `npm test`
+### Database
+- MySQL
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Tools
+- Git
+- GitHub
+- Maven
+- npm
 
-### `npm run build`
+## 🏗️ Architecture
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Fancasa uses a React frontend connected to a Spring Boot backend through REST APIs. MySQL is used for data persistence, while Spring Security and JWT manage authentication and authorization.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## ⚙️ Local Setup
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Backend
+1. Clone the repository.
+2. Open the Spring Boot project.
+3. Configure the database credentials in `application.properties`.
+4. Run the Spring Boot application.
 
-### `npm run eject`
+### Frontend
+1. Navigate to the frontend directory.
+2. Install dependencies:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+   ```bash
+   npm install
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. Configure your environment variables.
+4. Start the development server:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+   ```bash
+   npm start
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🔒 Security
 
-## Learn More
+- Never commit API keys, passwords, JWT secrets, database credentials, or Stripe secret keys.
+- Store credentials in environment variables.
+- Use production configurations for deployment.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 👨‍💻 Developer
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Developed as a full-stack football platform combining modern frontend development, backend engineering, authentication, payment processing, and database management.
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+*Fancasa – Bringing football fans closer to the game.*
