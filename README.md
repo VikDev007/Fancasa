@@ -85,3 +85,14 @@ Developed as a full-stack football platform combining modern frontend developmen
 ---
 
 *Fancasa – Bringing football fans closer to the game.*
+❤️ Support My Work
+If you find my projects helpful, consider supporting my work!
+
+Your donations help me create more open-source projects, AI tutorials, and Python tools.
+
+☕ Donate via UPI
+UPI ID: 9354124439@okhdfc
+
+💰 Support with any amount: ₹10, ₹50, ₹100, or more!
+
+Thank you for your support! ❤️
